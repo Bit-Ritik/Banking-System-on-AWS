@@ -1,0 +1,69 @@
+{
+    "rit": [],
+    "ritik": [
+        {
+            "type": "Transfer Out",
+            "amount": 500.0,
+            "account": "checking",
+            "description": "Transfer to savings",
+            "timestamp": "2026-02-04 23:59:28"
+        },
+        {
+            "type": "Transfer In",
+            "amount": 500.0,
+            "account": "savings",
+            "description": "Transfer from checking",
+            "timestamp": "2026-02-04 23:59:28"
+        },
+        {
+            "type": "Transfer Out",
+            "amount": 1000.0,
+            "account": "investment",
+            "description": "Transfer to checking",
+            "timestamp": "2026-02-05 00:00:43"
+        },
+        {
+            "type": "Transfer In",
+            "amount": 1000.0,
+            "account": "checking",
+            "description": "Transfer from investment",
+            "timestamp": "2026-02-05 00:00:43"
+        },
+        {
+            "type": "Deposit",
+            "amount": 500.0,
+            "account": "savings",
+            "description": "Cash deposit",
+            "timestamp": "2026-02-05 00:11:49"
+        },
+        {
+            "type": "Deposit",
+            "amount": 10.0,
+            "account": "savings",
+            "description": "Cash deposit",
+            "timestamp": "2026-02-05 00:15:42"
+        },
+        {
+            "type": "Transfer Out",
+            "amount": 10.0,
+            "account": "checking",
+            "description": "Transfer to savings",
+            "timestamp": "2026-02-05 00:18:35"
+        },
+        {
+            "type": "Transfer In",
+            "amount": 10.0,
+            "account": "savings",
+            "description": "Transfer from checking",
+            "timestamp": "2026-02-05 00:18:35"
+        },
+        {
+            "type": "Withdrawal",
+            "amount": 500.0,
+            "account": "checking",
+            "description": "Cash withdrawal",
+            "timestamp": "2026-02-05 00:19:36"
+        }
+    ],
+    "admin": []
+}

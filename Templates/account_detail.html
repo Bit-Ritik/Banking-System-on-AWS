@@ -1,0 +1,199 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ account_type|title }} Account — VertexBank{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="account-header-section">
+        <h2>{{ account_type|title }} Account</h2>
+        <div class="account-info">
+            <p class="account-num">Account Number: <strong>{{ account.account_number }}</strong></p>
+        </div>
+    </div>
+
+    <div class="balance-card large">
+        <h3>Current Balance</h3>
+        <div class="balance-amount">₹{{ "%.2f"|format(account.balance) }}</div>
+    </div>
+
+    <div class="transactions-section">
+        <h3>Transaction History</h3>
+        {% if transactions %}
+        <div class="transactions-table">
+            {% for trans in transactions|reverse %}
+            <div class="transaction-row">
+                <div class="trans-info">
+                    <p class="trans-type">{{ trans.type }}</p>
+                    <p class="trans-desc">{{ trans.description }}</p>
+                    <p class="trans-time">{{ trans.timestamp }}</p>
+                </div>
+                <div class="trans-amount" {% if trans.type in ['Transfer Out', 'Withdrawal'] %}style="color: #e74c3c;"{% else %}style="color: #27ae60;"{% endif %}>
+                    {% if trans.type in ['Transfer Out', 'Withdrawal'] %}-{% else %}+{% endif %}₹{{ "%.2f"|format(trans.amount) }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="no-transactions">No transactions yet</p>
+        {% endif %}
+    </div>
+
+    <div class="quick-actions">
+        <a href="/transfer" class="action-link">💸 Transfer</a>
+        <a href="/deposit" class="action-link">💰 Deposit</a>
+        <a href="/withdraw" class="action-link">🏧 Withdraw</a>
+    </div>
+
+    <a href="/accounts" class="btn-back">← Back to All Accounts</a>
+</div>
+
+<style>
+.account-header-section {
+    margin-bottom: 30px;
+}
+
+.account-info {
+    background: #f7fafc;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.account-num {
+    color: #718096;
+    font-size: 14px;
+    margin: 0;
+}
+
+.balance-card.large {
+    background: linear-gradient(135deg, #C62828 0%, #dd6262 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.balance-card.large h3 {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.balance-card.large .balance-amount {
+    font-size: 48px;
+    font-weight: 700;
+}
+
+.transactions-section {
+    margin-bottom: 40px;
+}
+
+.transactions-section h3 {
+    color: #2d3748;
+    font-size: 20px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #C62828 0%, #dd6262 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.transactions-table {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.transaction-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.transaction-row:hover {
+    background: #f7fafc;
+}
+
+.transaction-row:last-child {
+    border-bottom: none;
+}
+
+.trans-info {
+    flex: 1;
+}
+
+.trans-type {
+    color: #2d3748;
+    font-weight: 600;
+    margin: 0 0 5px 0;
+    font-size: 14px;
+}
+
+.trans-desc {
+    color: #718096;
+    font-size: 12px;
+    margin: 0 0 5px 0;
+}
+
+.trans-time {
+    color: #cbd5e0;
+    font-size: 11px;
+    margin: 0;
+}
+
+.trans-amount {
+    font-weight: 700;
+    font-size: 16px;
+    min-width: 100px;
+    text-align: right;
+}
+
+.no-transactions {
+    text-align: center;
+    color: #718096;
+    padding: 30px;
+}
+
+.quick-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.action-link {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px;
+    background: #f7fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    color: #2d3748;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.action-link:hover {
+    border-color: #c62828;
+    background: rgba(198, 40, 40, 0.05);
+}
+
+.btn-back {
+    display: inline-block;
+    color: #c62828;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-back:hover {
+    color: #c62828;
+}
+</style>
+{% endblock %}

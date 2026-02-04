@@ -1,0 +1,62 @@
+{
+    "rit": {
+        "checking": {
+            "balance": 8361,
+            "account_number": "RITCHK001",
+            "ifsc": "VERTEX4520",
+            "bank_name": "VertexBank"
+        },
+        "savings": {
+            "balance": 18696,
+            "account_number": "RITSAV001",
+            "ifsc": "VERTEX4520",
+            "bank_name": "VertexBank"
+        },
+        "investment": {
+            "balance": 19519,
+            "account_number": "RITINV001",
+            "ifsc": "VERTEX4520",
+            "bank_name": "VertexBank"
+        }
+    },
+    "ritik": {
+        "checking": {
+            "balance": 3151.0,
+            "account_number": "RITIKCHK001",
+            "ifsc": "VERTEX4520",
+            "bank_name": "VertexBank"
+        },
+        "savings": {
+            "balance": 11742.0,
+            "account_number": "RITIKSAV001",
+            "ifsc": "VERTEX4520",
+            "bank_name": "VertexBank"
+        },
+        "investment": {
+            "balance": 18798.0,
+            "account_number": "RITIKINV001",
+            "ifsc": "VERTEX4520",
+            "bank_name": "VertexBank"
+        }
+    },
+    "admin": {
+        "checking": {
+            "balance": 1004,
+            "account_number": "ADMINCHK001",
+            "ifsc": "VERTEX4520",
+            "bank_name": "VertexBank"
+        },
+        "savings": {
+            "balance": 17412,
+            "account_number": "ADMINSAV001",
+            "ifsc": "VERTEX4520",
+            "bank_name": "VertexBank"
+        },
+        "investment": {
+            "balance": 26427,
+            "account_number": "ADMININV001",
+            "ifsc": "VERTEX4520",
+            "bank_name": "VertexBank"
+        }
+    }
+}

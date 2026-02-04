@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block title %}Transaction Confirmed — VertexBank{% endblock %}
+
+{% block content %}
+<div class="success-container">
+    <div class="success-box">
+        <div class="success-icon">✓</div>
+        <h2>{{ trans_type }} Successful!</h2>
+        
+        <div class="transfer-details">
+            <div class="detail-row">
+                <span class="label">Transaction Type:</span>
+                <span class="value">{{ trans_type }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Account:</span>
+                <span class="value">{{ account|title }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Amount:</span>
+                <span class="value">₹{{ amount }}</span>
+            </div>
+        </div>
+
+        <a href="/dashboard" class="btn-primary">Return to Dashboard</a>
+        <a href="/accounts" class="btn-secondary">View All Accounts</a>
+    </div>
+</div>
+
+<style>
+.success-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+
+.success-box {
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    width: 100%;
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, #C62828 0%, #dd6262 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.success-box h2 {
+    color: #2d3748;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.transfer-details {
+    background: #f7fafc;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row .label {
+    color: #718096;
+    font-weight: 600;
+}
+
+.detail-row .value {
+    color: #2d3748;
+    font-weight: 700;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 12px 28px;
+    margin: 8px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #C62828 0%, #dd6262 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #C62828;
+    border: 2px solid #c62828;
+}
+
+.btn-secondary:hover {
+    background: #c62828;
+    color: white;
+}
+</style>
+{% endblock %}

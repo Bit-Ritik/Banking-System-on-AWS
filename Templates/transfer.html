@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block title %}Transfer Money — VertexBank{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Transfer Money</h2>
+
+    <form method="POST" class="banking-form">
+        <div class="form-group">
+            <label for="from_account">From Account</label>
+            <select id="from_account" name="from_account" required>
+                <option value="">Select account</option>
+                {% for account_type in accounts.keys() %}
+                <option value="{{ account_type }}">
+                    {{ account_type|title }} - ₹{{ "%.2f"|format(accounts[account_type].balance) }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="transfer_type">Transfer Type</label>
+            <select id="transfer_type" name="transfer_type" required onchange="toggleTransferFields()">
+                <option value="internal">Transfer to My Account</option>
+                <option value="external">Transfer to Another Account</option>
+            </select>
+        </div>
+
+        <div id="internal_fields" class="transfer-fields">
+            <div class="form-group">
+                <label for="to_account">To Account</label>
+                <select id="to_account" name="to_account">
+                    <option value="">Select account</option>
+                    {% for account_type in accounts.keys() %}
+                    <option value="{{ account_type }}">
+                        {{ account_type|title }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div id="external_fields" class="transfer-fields" style="display: none;">
+            <div class="form-group">
+                <label for="bank_name">Bank Name</label>
+                <select id="bank_name" name="bank_name">
+                    <option value="">Select bank</option>
+                    <option value="VertexBank">VertexBank</option>
+                    <option value="SBI">State Bank of India (SBI)</option>
+                    <option value="HDFC">HDFC Bank</option>
+                    <option value="ICICI">ICICI Bank</option>
+                    <option value="Axis">Axis Bank</option>
+                    <option value="Kotak">Kotak Mahindra Bank</option>
+                    <option value="PunjabNational">Punjab National Bank</option>
+                    <option value="Canara">Canara Bank</option>
+                    <option value="Union">Union Bank of India</option>
+                    <option value="BankOfBaroda">Bank of Baroda</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="account_number">Account Number</label>
+                <input type="text" id="account_number" name="account_number" placeholder="Enter account number">
+            </div>
+            <div class="form-group">
+                <label for="ifsc">IFSC Code</label>
+                <input type="text" id="ifsc" name="ifsc" placeholder="Enter IFSC code">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="amount">Amount (₹)</label>
+            <input type="number" id="amount" name="amount" placeholder="Enter amount" step="0.01" min="1" required>
+        </div>
+
+        <button type="submit" class="btn-submit">Complete Transfer</button>
+    </form>
+
+    <a href="/dashboard" class="btn-back">← Back to Dashboard</a>
+</div>
+
+<script>
+function toggleTransferFields() {
+    const transferType = document.getElementById('transfer_type').value;
+    const internalFields = document.getElementById('internal_fields');
+    const externalFields = document.getElementById('external_fields');
+    const toAccount = document.getElementById('to_account');
+    const bankName = document.getElementById('bank_name');
+    const accountNumber = document.getElementById('account_number');
+    const ifsc = document.getElementById('ifsc');
+
+    if (transferType === 'internal') {
+        internalFields.style.display = 'block';
+        externalFields.style.display = 'none';
+        toAccount.required = true;
+        bankName.required = false;
+        accountNumber.required = false;
+        ifsc.required = false;
+    } else {
+        internalFields.style.display = 'none';
+        externalFields.style.display = 'block';
+        toAccount.required = false;
+        bankName.required = true;
+        accountNumber.required = true;
+        ifsc.required = true;
+    }
+}
+</script>
+
+<style>
+.banking-form .form-group {
+    margin-bottom: 20px;
+}
+
+.banking-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #2d3748;
+    font-weight: 600;
+}
+
+.banking-form select,
+.banking-form input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.banking-form select:focus,
+.banking-form input:focus {
+    outline: none;
+    border-color: #c62828;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, #C62828 0%, #dd6262 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-back {
+    display: inline-block;
+    margin-top: 20px;
+    color: #c62828;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-back:hover {
+    color: #110ea7;
+}
+</style>
+{% endblock %}

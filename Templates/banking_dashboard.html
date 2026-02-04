@@ -1,0 +1,293 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard — VertexBank{% endblock %}
+
+{% block content %}
+<div class="dashboard banking-main">
+    <div class="welcome-section">
+        <h1>Welcome, <span class="user-name">{{ username }}</span>! 👋</h1>
+        <p class="subtitle">Manage your accounts and transactions with ease</p>
+    </div>
+
+    <!-- Total Balance Overview -->
+    <div class="balance-card">
+        <div class="balance-inner">
+            <h3>Total Balance</h3>
+            <div class="balance-amount">₹{{ "%.2f"|format(total_balance) }}</div>
+            <p class="balance-subtitle">Across all accounts</p>
+        </div>
+    </div>
+
+    <!-- Quick Action Buttons -->
+    <div class="quick-actions">
+        <a href="/transfer" class="action-btn transfer-btn">
+            <span class="icon">💸</span>
+            <span class="label">Transfer</span>
+        </a>
+        <a href="/deposit" class="action-btn deposit-btn">
+            <span class="icon">💰</span>
+            <span class="label">Deposit</span>
+        </a>
+        <a href="/withdraw" class="action-btn withdraw-btn">
+            <span class="icon">🏧</span>
+            <span class="label">Withdraw</span>
+        </a>
+        <a href="/accounts" class="action-btn accounts-btn">
+            <span class="icon">📊</span>
+            <span class="label">Accounts</span>
+        </a>
+    </div>
+
+    <!-- Accounts Overview -->
+    <div class="accounts-section">
+        <h2>Your Accounts</h2>
+        <div class="accounts-grid">
+            {% for account_type, account_data in accounts.items() %}
+            <div class="account-card">
+                <div class="account-header">
+                    <h4>{{ account_type|title }} Account</h4>
+                    <span class="account-badge">{{ account_type[:3]|upper }}</span>
+                </div>
+                <div class="account-body">
+                    <p class="account-number">{{ account_data.account_number }}</p>
+                    <div class="account-balance">₹{{ "%.2f"|format(account_data.balance) }}</div>
+                    <a href="/account/{{ account_type }}" class="view-link">View Details →</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Profile & Settings -->
+    <div class="profile-section">
+        <a href="/profile" class="profile-link">
+            <span class="icon">⚙️</span> View Profile & Settings
+        </a>
+    </div>
+</div>
+
+<style>
+.banking-main {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.welcome-section {
+    margin-bottom: 40px;
+    text-align: center;
+    background: linear-gradient(135deg, #C62828 0%, #dd6262 100%);
+    padding: 40px;
+    border-radius: 20px;
+    color: white;
+    box-shadow: 0 10px 30px rgba(30, 64, 175, 0.3);
+}
+
+.welcome-section h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.user-name {
+    font-weight: bold;
+    color: #fbbf24;
+}
+
+.subtitle {
+    color: #e0e7ff;
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.balance-card {
+    background: linear-gradient(135deg, #C62828 0%, #dd6262 100%);
+    border-radius: 15px;
+    padding: 30px;
+    color: white;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(30, 64, 175, 0.3);
+}
+
+.balance-inner h3 {
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-bottom: 12px;
+    color: #e0e7ff;
+}
+
+.balance-amount {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #fbbf24;
+}
+
+.balance-subtitle {
+    font-size: 14px;
+    opacity: 0.8;
+    color: #e0e7ff;
+}
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    border: 2px solid #e2e8f0;
+    text-decoration: none;
+    color: #C62828;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.action-btn:hover {
+    border-color: #c62828;
+    box-shadow: 0 6px 20px rgba(198, 40, 40, 0.15);
+    transform: translateY(-3px);
+    background: #f8fafc;
+}
+
+.action-btn .icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.action-btn .label {
+    font-size: 13px;
+}
+
+.accounts-section {
+    margin-bottom: 40px;
+}
+
+.accounts-section h2 {
+    color: #C62828;
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.accounts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.account-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.account-card:hover {
+    border-color: #c62828;
+    box-shadow: 0 8px 20px rgba(198, 40, 40, 0.15);
+    transform: translateY(-5px);
+}
+
+.account-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.account-header h4 {
+    color: #C62828;
+    font-size: 16px;
+    margin: 0;
+    font-weight: 600;
+}
+
+.account-badge {
+    background: linear-gradient(135deg, #C62828 0%, #dd6262 100%);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.account-number {
+    color: #a0aec0;
+    font-size: 12px;
+    margin: 0 0 10px 0;
+}
+
+.account-balance {
+    font-size: 28px;
+    font-weight: 700;
+    color: #C62828;
+    margin-bottom: 12px;
+}
+
+.view-link {
+    color: #C62828;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.view-link:hover {
+    color: #c62828;
+}
+
+.profile-section {
+    text-align: center;
+    padding: 20px;
+    background: #f7fafc;
+    border-radius: 12px;
+}
+
+.profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #C62828;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.profile-link:hover {
+    color: #c62828;
+}
+
+.profile-link .icon {
+    font-size: 20px;
+}
+
+@media (max-width: 600px) {
+    .welcome-section h1 {
+        font-size: 24px;
+    }
+
+    .balance-amount {
+        font-size: 32px;
+    }
+
+    .quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .accounts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}VertexBank{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="/" class="brand">Vertex<span class="brand-accent">Bank</span></a>
+        <nav class="main-nav">
+            {% if session.username %}
+                <!-- Logged in navigation -->
+                <a href="/dashboard">Dashboard</a>
+                <a href="/accounts">Accounts</a>
+                <a href="/transfer">Transfer</a>
+                <a href="/profile">Profile</a>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <!-- Not logged in navigation -->
+                <a href="/">Login</a>
+                <a href="/signup">Sign Up</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<main class="main-area">
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div class="flash-messages">
+        {% for message in messages %}
+        <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <p>&copy; 2026 VertexBank — Banking at the highest point of reliability.</p>
+</footer>
+
+</body>
+</html>

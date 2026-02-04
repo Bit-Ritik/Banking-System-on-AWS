@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block title %}Accounts — VertexBank{% endblock %}
+
+{% block content %}
+<div class="dashboard accounts-page">
+    <h2>All Accounts</h2>
+
+    <div class="accounts-grid">
+        {% for account_type, account_data in accounts.items() %}
+        <div class="account-detail-card">
+            <div class="card-header">
+                <h3>{{ account_type|title }}</h3>
+                <span class="account-type-badge">{{ account_type[:3]|upper }}</span>
+            </div>
+            <div class="card-body">
+                <p class="account-num"><strong>Account #:</strong> {{ account_data.account_number }}</p>
+                <p class="balance-text"><strong>Balance:</strong></p>
+                <div class="balance-display">₹{{ "%.2f"|format(account_data.balance) }}</div>
+                <a href="/account/{{ account_type }}" class="view-details-btn">View Transactions →</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Quick Action Links -->
+    <div class="action-links">
+        <a href="/transfer" class="action-link">💸 Transfer Between Accounts</a>
+        <a href="/deposit" class="action-link">💰 Deposit Money</a>
+        <a href="/withdraw" class="action-link">🏧 Withdraw Money</a>
+    </div>
+
+    <a href="/dashboard" class="btn-back">← Back to Dashboard</a>
+</div>
+
+<style>
+.accounts-page {
+    max-width: 1000px;
+}
+
+.accounts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.account-detail-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.account-detail-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+}
+
+.card-header {
+    background: linear-gradient(135deg, #C62828 0%, #dd6262 100%);
+    padding: 20px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.account-type-badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+.account-num {
+    color: #718096;
+    font-size: 13px;
+    margin: 0 0 15px 0;
+}
+
+.balance-text {
+    color: #2d3748;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    font-size: 13px;
+}
+
+.balance-display {
+    font-size: 32px;
+    font-weight: 700;
+    color: #C62828;
+    margin-bottom: 20px;
+}
+
+.view-details-btn {
+    display: inline-block;
+    color: #C62828;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.view-details-btn:hover {
+    color: #c62828;
+}
+
+.action-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.action-link {
+    display: block;
+    padding: 15px;
+    background: #f7fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    color: #2d3748;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.action-link:hover {
+    border-color: #c62828;
+    background: rgba(198, 40, 40, 0.05);
+}
+
+.btn-back {
+    display: inline-block;
+    color: #C62828;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-back:hover {
+    color: #c62828;
+}
+</style>
+{% endblock %}
